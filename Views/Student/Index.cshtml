@@ -1,0 +1,46 @@
+﻿<h2 style="text-align: center; margin: 20px 0;">Student Management</h2>
+
+@(Html.Kendo().Grid<ProductManagement.Models.StudentViewModel>()
+    .Name("studentGrid")
+    .Columns(columns =>
+    {
+        columns.Bound(s => s.StudentName).Title("Student Name");
+        columns.Bound(s => s.ClassName).Title("Class").Width(130);
+        columns.Bound(s => s.DateOfBirth).Title("Date of Birth").Format("{0:MM/dd/yyyy}").Width(150);
+        columns.Bound(s => s.Fees).Format("{0:N0}").Width(120);
+        columns.Bound(s => s.IsActive).Title("Active").Width(100);
+        columns.Command(command => { command.Edit(); command.Destroy(); }).Width(200);
+    })
+    .ToolBar(toolbar => toolbar.Create())
+    .Editable(editable => editable.Mode(GridEditMode.InLine).ConfirmDelete("Continue to delete this record?").DisplayDeleteConfirmation("Continue to delete this record?"))
+    .Pageable()
+    .Sortable()
+    .Scrollable()
+    .HtmlAttributes(new { style = "height:550px;" })
+    .DataSource(dataSource => dataSource
+        .Ajax()
+        .PageSize(20)
+        @* .Events(events => events.Error("student_error_handler")) *@
+        .Model(model => model.Id(s => s.StudentID))
+        .Create(create => create.Action("Students_Create", "Student"))
+        .Read(read => read.Action("Students_Read", "Student"))
+        .Update(update => update.Action("Students_Update", "Student"))
+        .Destroy(destroy => destroy.Action("Students_Destroy", "Student"))
+    )
+)
+
+@* <script type="text/javascript">
+    function student_error_handler(e) {
+        if (e.errors) {
+            var message = "Errors:\n";
+            $.each(e.errors, function (key, value) {
+                if ('errors' in value) {
+                    $.each(value.errors, function () {
+                        message += this + "\n";
+                    });
+                }
+            });
+            alert(message);
+        }
+    }
+</script> *@

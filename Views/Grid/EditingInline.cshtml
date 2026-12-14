@@ -1,0 +1,31 @@
+﻿@using Kendo.Mvc.UI
+
+<h2 style="text-align: center; margin: 10px 0;">Product Management</h2>
+
+@(
+Html.Kendo().Grid<ProductManagement.Models.ProductViewModel>()
+    .Name("grid")
+    .Columns(columns =>
+    {
+        columns.Bound(p => p.ProductName);
+        columns.Bound(p => p.UnitPrice).Width(120);
+        columns.Bound(p => p.LastSupply).Format("{0:MM/dd/yyyy}").Width(150);
+        columns.Bound(p => p.Discontinued).Width(120);
+        columns.Command(command => { command.Edit(); command.Destroy(); }).Width(200);
+    })
+    .ToolBar(toolbar => toolbar.Create())
+    .Editable(editable => editable.Mode(GridEditMode.InLine).ConfirmDelete("Continue to delete this record?").DisplayDeleteConfirmation("Continue to delete this record?"))
+    .Pageable()
+    .Sortable()
+    .Scrollable()
+    .HtmlAttributes(new { style = "height:550px;" })
+    .DataSource(dataSource => dataSource
+        .Ajax()
+        .PageSize(20)
+        .Model(model => model.Id(p => p.ProductID))
+        .Create(update => update.Action("EditingInline_Create", "Grid"))
+        .Read(read => read.Action("EditingInline_Read", "Grid"))
+        .Update(update => update.Action("EditingInline_Update", "Grid"))
+        .Destroy(update => update.Action("EditingInline_Destroy", "Grid"))
+    )
+)

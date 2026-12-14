@@ -1,0 +1,17 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build files
+bin/
+obj/
+
+# User-specific files
+*.csproj.user
+
+# Logs
+*.log
+
+# Local development settings (contains database connection string)
+appsettings.Development.json
