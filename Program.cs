@@ -1,4 +1,10 @@
+using ProductManagement.Data;
+using ProductManagement.Repositories;
+using System.Globalization;
+
 var builder = WebApplication.CreateBuilder(args);
+CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.InvariantCulture;
 
 // Add services to the container.
 builder.Services
@@ -8,6 +14,8 @@ builder.Services
         options.JsonSerializerOptions.PropertyNamingPolicy = null;
     });
 builder.Services.AddKendo();
+builder.Services.AddScoped<DbConnectionFactory>();
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
 
 var app = builder.Build();
 
