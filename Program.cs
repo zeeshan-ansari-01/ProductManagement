@@ -16,6 +16,7 @@ builder.Services
 builder.Services.AddKendo();
 builder.Services.AddScoped<DbConnectionFactory>();
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
+builder.Services.AddScoped<IStudentRepository, StudentRepository>();
 
 var app = builder.Build();
 
